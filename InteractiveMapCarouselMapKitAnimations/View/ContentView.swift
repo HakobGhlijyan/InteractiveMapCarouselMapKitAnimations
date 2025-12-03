@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import MapKit
 
 struct ContentView: View {
     @State private var showView: Bool = false
@@ -20,7 +21,13 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Map Carousel")
-            .fullScreenCover(isPresented: $showView) { /*MapsView()*/ }
+            .fullScreenCover(isPresented: $showView) {
+                MapsView(
+                    userRegion: .applePark,
+                    userCoordinates: MKCoordinateRegion.applePark.center,
+                    lookupText: "Starbucks",
+                )
+            }
         }
     }
 }
